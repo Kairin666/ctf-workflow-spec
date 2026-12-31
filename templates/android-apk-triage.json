@@ -1,0 +1,89 @@
+{
+  "spec_version": "1.0.0",
+  "id": "android-apk-triage",
+  "title": "Android APK Static & Dynamic Triage DAG",
+  "category": "mobile",
+  "summary": "Parallel/branching DAG workflow for Android APK Static & Dynamic Triage DAG.",
+  "safety_bounds": {
+    "isolated_network_only": true,
+    "max_runtime_seconds": 600
+  },
+  "nodes": [
+    {
+      "id": "n1",
+      "label": "Unpack APK & Parse Manifest",
+      "kind": "recon",
+      "tools": [
+        "apktool",
+        "aapt"
+      ]
+    },
+    {
+      "id": "n2a",
+      "label": "Decompile Java/Kotlin with jadx",
+      "kind": "static",
+      "tools": [
+        "jadx"
+      ]
+    },
+    {
+      "id": "n2b",
+      "label": "Inspect Native .so Libraries",
+      "kind": "static",
+      "tools": [
+        "radare2",
+        "ghidra"
+      ]
+    },
+    {
+      "id": "n3",
+      "label": "Hook Target Methods in Lab Emulator",
+      "kind": "dynamic",
+      "tools": [
+        "frida"
+      ]
+    },
+    {
+      "id": "n4",
+      "label": "Verify Finding & Extract Evidence",
+      "kind": "verify",
+      "tools": [
+        "python"
+      ]
+    },
+    {
+      "id": "n5",
+      "label": "Export Clean Writeup",
+      "kind": "report",
+      "tools": [
+        "markdown"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "n1",
+      "to": "n2a"
+    },
+    {
+      "from": "n1",
+      "to": "n2b"
+    },
+    {
+      "from": "n2a",
+      "to": "n3"
+    },
+    {
+      "from": "n2b",
+      "to": "n3"
+    },
+    {
+      "from": "n3",
+      "to": "n4"
+    },
+    {
+      "from": "n4",
+      "to": "n5"
+    }
+  ]
+}

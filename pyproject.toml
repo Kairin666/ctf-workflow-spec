@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ctf-workflow-spec"
-version = "0.1.0"
+version = "0.2.0"
 description = "Open JSON Schema, DAG validator, Mermaid exporter, and 12 starter workflows for reproducible CTF problem solving."
 readme = "README.md"
 license = { text = "MIT" }

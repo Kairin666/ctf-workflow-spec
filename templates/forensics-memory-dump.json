@@ -1,0 +1,88 @@
+{
+  "spec_version": "1.0.0",
+  "id": "forensics-memory-dump",
+  "title": "Memory Dump Forensics Investigation DAG",
+  "category": "forensics",
+  "summary": "Parallel/branching DAG workflow for Memory Dump Forensics Investigation DAG.",
+  "safety_bounds": {
+    "isolated_network_only": true,
+    "max_runtime_seconds": 600
+  },
+  "nodes": [
+    {
+      "id": "n1",
+      "label": "Fingerprint OS Profile & Kernel Banner",
+      "kind": "recon",
+      "tools": [
+        "volatility3"
+      ]
+    },
+    {
+      "id": "n2a",
+      "label": "Enumerate Processes & Command Lines",
+      "kind": "static",
+      "tools": [
+        "volatility3"
+      ]
+    },
+    {
+      "id": "n2b",
+      "label": "Inspect Network Sockets & Connections",
+      "kind": "static",
+      "tools": [
+        "volatility3"
+      ]
+    },
+    {
+      "id": "n3",
+      "label": "Dump Suspicious Process Memory / Files",
+      "kind": "artifact",
+      "tools": [
+        "volatility3"
+      ]
+    },
+    {
+      "id": "n4",
+      "label": "Correlate IOCs & Timeline",
+      "kind": "verify",
+      "tools": [
+        "python",
+        "sha256sum"
+      ]
+    },
+    {
+      "id": "n5",
+      "label": "Export Forensic Summary",
+      "kind": "report",
+      "tools": [
+        "markdown"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "n1",
+      "to": "n2a"
+    },
+    {
+      "from": "n1",
+      "to": "n2b"
+    },
+    {
+      "from": "n2a",
+      "to": "n3"
+    },
+    {
+      "from": "n2b",
+      "to": "n3"
+    },
+    {
+      "from": "n3",
+      "to": "n4"
+    },
+    {
+      "from": "n4",
+      "to": "n5"
+    }
+  ]
+}

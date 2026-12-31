@@ -1,0 +1,104 @@
+{
+  "spec_version": "1.0.0",
+  "id": "web-parallel-audit",
+  "title": "Parallel Web Source & Dynamic Audit DAG",
+  "category": "web",
+  "summary": "Parallel/branching DAG workflow for Parallel Web Source & Dynamic Audit DAG.",
+  "safety_bounds": {
+    "isolated_network_only": true,
+    "max_runtime_seconds": 600
+  },
+  "nodes": [
+    {
+      "id": "n1",
+      "label": "Map Routes & Attack Surface",
+      "kind": "recon",
+      "tools": [
+        "curl",
+        "rg"
+      ]
+    },
+    {
+      "id": "n2a",
+      "label": "Run Semgrep OWASP 2025 Scan",
+      "kind": "static",
+      "tools": [
+        "semgrep"
+      ]
+    },
+    {
+      "id": "n2b",
+      "label": "Audit Auth & Session Config",
+      "kind": "static",
+      "tools": [
+        "python"
+      ]
+    },
+    {
+      "id": "n2c",
+      "label": "Probe Headers & SSRF Surface",
+      "kind": "dynamic",
+      "tools": [
+        "python-httpx"
+      ]
+    },
+    {
+      "id": "n3",
+      "label": "Correlate Static + Dynamic Candidates",
+      "kind": "verify",
+      "tools": [
+        "python"
+      ]
+    },
+    {
+      "id": "n4",
+      "label": "Confirm Minimal PoC & Regression Fix",
+      "kind": "exploit",
+      "tools": [
+        "pytest"
+      ]
+    },
+    {
+      "id": "n5",
+      "label": "Archive Reproducible Report",
+      "kind": "report",
+      "tools": [
+        "markdown"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "n1",
+      "to": "n2a"
+    },
+    {
+      "from": "n1",
+      "to": "n2b"
+    },
+    {
+      "from": "n1",
+      "to": "n2c"
+    },
+    {
+      "from": "n2a",
+      "to": "n3"
+    },
+    {
+      "from": "n2b",
+      "to": "n3"
+    },
+    {
+      "from": "n2c",
+      "to": "n3"
+    },
+    {
+      "from": "n3",
+      "to": "n4"
+    },
+    {
+      "from": "n4",
+      "to": "n5"
+    }
+  ]
+}

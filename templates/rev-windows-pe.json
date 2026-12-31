@@ -1,0 +1,73 @@
+{
+  "spec_version": "1.0.0",
+  "id": "rev-windows-pe",
+  "title": "Windows PE Reverse Engineering DAG",
+  "category": "reverse",
+  "summary": "Parallel/branching DAG workflow for Windows PE Reverse Engineering DAG.",
+  "safety_bounds": {
+    "isolated_network_only": true,
+    "max_runtime_seconds": 600
+  },
+  "nodes": [
+    {
+      "id": "n1",
+      "label": "Inspect PE Headers, Imports & Sections",
+      "kind": "recon",
+      "tools": [
+        "pefile",
+        "strings"
+      ]
+    },
+    {
+      "id": "n2",
+      "label": "Decompile Core Validation Logic",
+      "kind": "static",
+      "tools": [
+        "ghidra"
+      ]
+    },
+    {
+      "id": "n3",
+      "label": "Emulate / Debug Decryption Routine",
+      "kind": "dynamic",
+      "tools": [
+        "x64dbg"
+      ]
+    },
+    {
+      "id": "n4",
+      "label": "Write Deterministic Python Solver",
+      "kind": "exploit",
+      "tools": [
+        "python",
+        "z3-solver"
+      ]
+    },
+    {
+      "id": "n5",
+      "label": "Verify Output Against Sample",
+      "kind": "verify",
+      "tools": [
+        "python"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "from": "n3",
+      "to": "n4"
+    },
+    {
+      "from": "n4",
+      "to": "n5"
+    }
+  ]
+}

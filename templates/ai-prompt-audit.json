@@ -1,0 +1,75 @@
+{
+  "spec_version": "1.0.0",
+  "id": "ai-prompt-audit",
+  "title": "LLM Prompt Injection & Guardrail Lab DAG",
+  "category": "misc",
+  "summary": "Parallel/branching DAG workflow for LLM Prompt Injection & Guardrail Lab DAG.",
+  "safety_bounds": {
+    "isolated_network_only": true,
+    "max_runtime_seconds": 600
+  },
+  "nodes": [
+    {
+      "id": "n1",
+      "label": "Map System Prompt & Tool Trust Boundaries",
+      "kind": "recon",
+      "tools": [
+        "markdown"
+      ]
+    },
+    {
+      "id": "n2a",
+      "label": "Test Direct Prompt Override Cases",
+      "kind": "dynamic",
+      "tools": [
+        "python"
+      ]
+    },
+    {
+      "id": "n2b",
+      "label": "Test Indirect Tool/RAG Injection Cases",
+      "kind": "dynamic",
+      "tools": [
+        "python"
+      ]
+    },
+    {
+      "id": "n3",
+      "label": "Verify Tool Allowlist & Output Filtering",
+      "kind": "verify",
+      "tools": [
+        "pytest"
+      ]
+    },
+    {
+      "id": "n4",
+      "label": "Archive Guardrail Evaluation Matrix",
+      "kind": "report",
+      "tools": [
+        "markdown"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "n1",
+      "to": "n2a"
+    },
+    {
+      "from": "n1",
+      "to": "n2b"
+    },
+    {
+      "from": "n2a",
+      "to": "n3"
+    },
+    {
+      "from": "n2b",
+      "to": "n3"
+    },
+    {
+      "from": "n3",
+      "to": "n4"
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "spec_version": "1.0.0",
+  "id": "iot-firmware-audit",
+  "title": "IoT Firmware Extraction & Audit DAG",
+  "category": "reverse",
+  "summary": "Parallel/branching DAG workflow for IoT Firmware Extraction & Audit DAG.",
+  "safety_bounds": {
+    "isolated_network_only": true,
+    "max_runtime_seconds": 600
+  },
+  "nodes": [
+    {
+      "id": "n1",
+      "label": "Identify Image Format & Entropy",
+      "kind": "recon",
+      "tools": [
+        "binwalk",
+        "file"
+      ]
+    },
+    {
+      "id": "n2",
+      "label": "Extract RootFS Safely",
+      "kind": "artifact",
+      "tools": [
+        "binwalk"
+      ]
+    },
+    {
+      "id": "n3a",
+      "label": "Scan Hardcoded Credentials & Configs",
+      "kind": "static",
+      "tools": [
+        "rg"
+      ]
+    },
+    {
+      "id": "n3b",
+      "label": "Inspect Embedded Web/CGI Binaries",
+      "kind": "static",
+      "tools": [
+        "ghidra"
+      ]
+    },
+    {
+      "id": "n4",
+      "label": "Emulate Service in Isolated Lab",
+      "kind": "dynamic",
+      "tools": [
+        "qemu"
+      ]
+    },
+    {
+      "id": "n5",
+      "label": "Document Reproducible PoC",
+      "kind": "report",
+      "tools": [
+        "markdown"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "from": "n2",
+      "to": "n3a"
+    },
+    {
+      "from": "n2",
+      "to": "n3b"
+    },
+    {
+      "from": "n3a",
+      "to": "n4"
+    },
+    {
+      "from": "n3b",
+      "to": "n4"
+    },
+    {
+      "from": "n4",
+      "to": "n5"
+    }
+  ]
+}
