@@ -1,0 +1,73 @@
+{
+  "spec_version": "1.0.0",
+  "id": "crypto-rsa-analysis",
+  "title": "RSA Cryptanalysis Workflow",
+  "category": "crypto",
+  "summary": "Starter reproducible DAG template for RSA Cryptanalysis Workflow.",
+  "safety_bounds": {
+    "isolated_network_only": true,
+    "max_runtime_seconds": 600
+  },
+  "nodes": [
+    {
+      "id": "n1",
+      "label": "Extract Modulus, Exponent & Ciphertext",
+      "kind": "recon",
+      "tools": [
+        "python"
+      ]
+    },
+    {
+      "id": "n2",
+      "label": "Check Parameter Sizes & Algebraic Flaws",
+      "kind": "static",
+      "tools": [
+        "sage",
+        "python"
+      ]
+    },
+    {
+      "id": "n3",
+      "label": "Run Targeted Attack (Factor/Wiener/Coppersmith)",
+      "kind": "exploit",
+      "tools": [
+        "sympy",
+        "sage"
+      ]
+    },
+    {
+      "id": "n4",
+      "label": "Verify Plaintext Padding & Hash Check",
+      "kind": "verify",
+      "tools": [
+        "python"
+      ]
+    },
+    {
+      "id": "n5",
+      "label": "Record Mathematical Derivation",
+      "kind": "report",
+      "tools": [
+        "markdown"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "from": "n3",
+      "to": "n4"
+    },
+    {
+      "from": "n4",
+      "to": "n5"
+    }
+  ]
+}

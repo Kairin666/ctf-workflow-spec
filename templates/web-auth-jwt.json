@@ -1,0 +1,83 @@
+{
+  "spec_version": "1.0.0",
+  "id": "web-auth-jwt",
+  "title": "Web Auth & JWT Verification Audit",
+  "category": "web",
+  "summary": "Starter reproducible DAG template for Web Auth & JWT Verification Audit.",
+  "safety_bounds": {
+    "isolated_network_only": true,
+    "max_runtime_seconds": 600
+  },
+  "nodes": [
+    {
+      "id": "n1",
+      "label": "Capture Login & Token Claims",
+      "kind": "recon",
+      "tools": [
+        "curl"
+      ]
+    },
+    {
+      "id": "n2",
+      "label": "Check Signing Key & Algorithm Pinning",
+      "kind": "static",
+      "tools": [
+        "semgrep"
+      ]
+    },
+    {
+      "id": "n3",
+      "label": "Test Claim & Audience Validation",
+      "kind": "dynamic",
+      "tools": [
+        "python-jwt"
+      ]
+    },
+    {
+      "id": "n4",
+      "label": "Demonstrate Forged Scope in Lab",
+      "kind": "exploit",
+      "tools": [
+        "python"
+      ]
+    },
+    {
+      "id": "n5",
+      "label": "Confirm Strict Alg Allowlist Fix",
+      "kind": "verify",
+      "tools": [
+        "pytest"
+      ]
+    },
+    {
+      "id": "n6",
+      "label": "Archive Auth Audit Note",
+      "kind": "report",
+      "tools": [
+        "markdown"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "from": "n3",
+      "to": "n4"
+    },
+    {
+      "from": "n4",
+      "to": "n5"
+    },
+    {
+      "from": "n5",
+      "to": "n6"
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "spec_version": "1.0.0",
+  "id": "forensics-pcap",
+  "title": "Network PCAP Forensics Workflow",
+  "category": "forensics",
+  "summary": "Starter reproducible DAG template for Network PCAP Forensics Workflow.",
+  "safety_bounds": {
+    "isolated_network_only": true,
+    "max_runtime_seconds": 600
+  },
+  "nodes": [
+    {
+      "id": "n1",
+      "label": "Summarize Protocols & Conversation Stats",
+      "kind": "recon",
+      "tools": [
+        "tshark",
+        "capinfos"
+      ]
+    },
+    {
+      "id": "n2",
+      "label": "Reassemble Streams & Extract Carved Objects",
+      "kind": "static",
+      "tools": [
+        "tshark",
+        "binwalk"
+      ]
+    },
+    {
+      "id": "n3",
+      "label": "Decode Encoded / Custom Wire Payloads",
+      "kind": "dynamic",
+      "tools": [
+        "python"
+      ]
+    },
+    {
+      "id": "n4",
+      "label": "Cross-Check Timestamps & Hashes",
+      "kind": "verify",
+      "tools": [
+        "sha256sum"
+      ]
+    },
+    {
+      "id": "n5",
+      "label": "Archive Timeline & Evidence Ledger",
+      "kind": "artifact",
+      "tools": [
+        "markdown"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "from": "n3",
+      "to": "n4"
+    },
+    {
+      "from": "n4",
+      "to": "n5"
+    }
+  ]
+}

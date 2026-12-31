@@ -1,0 +1,85 @@
+{
+  "spec_version": "1.0.0",
+  "id": "pwn-heap-uaf",
+  "title": "Binary Heap Use-After-Free Workflow",
+  "category": "pwn",
+  "summary": "Starter reproducible DAG template for Binary Heap Use-After-Free Workflow.",
+  "safety_bounds": {
+    "isolated_network_only": true,
+    "max_runtime_seconds": 600
+  },
+  "nodes": [
+    {
+      "id": "n1",
+      "label": "Inspect Glibc Version & Protections",
+      "kind": "recon",
+      "tools": [
+        "ldd",
+        "checksec"
+      ]
+    },
+    {
+      "id": "n2",
+      "label": "Trace Alloc / Free / Use Lifecycle",
+      "kind": "static",
+      "tools": [
+        "ghidra"
+      ]
+    },
+    {
+      "id": "n3",
+      "label": "Inspect Bin Layout in Debugger",
+      "kind": "dynamic",
+      "tools": [
+        "gdb",
+        "pwndbg"
+      ]
+    },
+    {
+      "id": "n4",
+      "label": "Craft Deterministic Tcache/Chunk PoC",
+      "kind": "exploit",
+      "tools": [
+        "pwntools"
+      ]
+    },
+    {
+      "id": "n5",
+      "label": "Verify Fresh-Container Replay",
+      "kind": "verify",
+      "tools": [
+        "docker"
+      ]
+    },
+    {
+      "id": "n6",
+      "label": "Record Memory Graph Summary",
+      "kind": "report",
+      "tools": [
+        "markdown"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "from": "n3",
+      "to": "n4"
+    },
+    {
+      "from": "n4",
+      "to": "n5"
+    },
+    {
+      "from": "n5",
+      "to": "n6"
+    }
+  ]
+}

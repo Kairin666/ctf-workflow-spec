@@ -1,0 +1,71 @@
+{
+  "spec_version": "1.0.0",
+  "id": "crypto-symmetric",
+  "title": "Symmetric Cipher & Oracle Workflow",
+  "category": "crypto",
+  "summary": "Starter reproducible DAG template for Symmetric Cipher & Oracle Workflow.",
+  "safety_bounds": {
+    "isolated_network_only": true,
+    "max_runtime_seconds": 600
+  },
+  "nodes": [
+    {
+      "id": "n1",
+      "label": "Identify Mode, Block Size & IV Handling",
+      "kind": "recon",
+      "tools": [
+        "python"
+      ]
+    },
+    {
+      "id": "n2",
+      "label": "Model Oracle Leak or Nonce Reuse",
+      "kind": "static",
+      "tools": [
+        "python"
+      ]
+    },
+    {
+      "id": "n3",
+      "label": "Recover Plaintext / Keystream in Lab",
+      "kind": "exploit",
+      "tools": [
+        "python"
+      ]
+    },
+    {
+      "id": "n4",
+      "label": "Verify Decrypted Output Integrity",
+      "kind": "verify",
+      "tools": [
+        "python"
+      ]
+    },
+    {
+      "id": "n5",
+      "label": "Summarize Crypto Hygiene Fix",
+      "kind": "report",
+      "tools": [
+        "markdown"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "from": "n3",
+      "to": "n4"
+    },
+    {
+      "from": "n4",
+      "to": "n5"
+    }
+  ]
+}

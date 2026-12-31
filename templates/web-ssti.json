@@ -1,0 +1,83 @@
+{
+  "spec_version": "1.0.0",
+  "id": "web-ssti",
+  "title": "Web Server-Side Template Injection",
+  "category": "web",
+  "summary": "Starter reproducible DAG template for Web Server-Side Template Injection.",
+  "safety_bounds": {
+    "isolated_network_only": true,
+    "max_runtime_seconds": 600
+  },
+  "nodes": [
+    {
+      "id": "n1",
+      "label": "Fingerprint Template Engine",
+      "kind": "recon",
+      "tools": [
+        "curl"
+      ]
+    },
+    {
+      "id": "n2",
+      "label": "Locate Unescaped Render Sink",
+      "kind": "static",
+      "tools": [
+        "semgrep"
+      ]
+    },
+    {
+      "id": "n3",
+      "label": "Confirm Safe Arithmetic Probe",
+      "kind": "dynamic",
+      "tools": [
+        "python-httpx"
+      ]
+    },
+    {
+      "id": "n4",
+      "label": "Trace Allowed Filter / Sandbox Context",
+      "kind": "exploit",
+      "tools": [
+        "python"
+      ]
+    },
+    {
+      "id": "n5",
+      "label": "Re-test Escaped Template Rendering",
+      "kind": "verify",
+      "tools": [
+        "pytest"
+      ]
+    },
+    {
+      "id": "n6",
+      "label": "Export Reproducible Summary",
+      "kind": "report",
+      "tools": [
+        "markdown"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "from": "n3",
+      "to": "n4"
+    },
+    {
+      "from": "n4",
+      "to": "n5"
+    },
+    {
+      "from": "n5",
+      "to": "n6"
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "spec_version": "1.0.0",
+  "id": "misc-osint-verify",
+  "title": "Misc & Steganography Verification Workflow",
+  "category": "misc",
+  "summary": "Starter reproducible DAG template for Misc & Steganography Verification Workflow.",
+  "safety_bounds": {
+    "isolated_network_only": true,
+    "max_runtime_seconds": 600
+  },
+  "nodes": [
+    {
+      "id": "n1",
+      "label": "Inspect File Magic, Metadata & Trailers",
+      "kind": "recon",
+      "tools": [
+        "file",
+        "exiftool"
+      ]
+    },
+    {
+      "id": "n2",
+      "label": "Probe Embedded Streams & Archives",
+      "kind": "static",
+      "tools": [
+        "binwalk",
+        "zsteg"
+      ]
+    },
+    {
+      "id": "n3",
+      "label": "Decode Layered Formats Deterministically",
+      "kind": "dynamic",
+      "tools": [
+        "python"
+      ]
+    },
+    {
+      "id": "n4",
+      "label": "Verify Extracted Artifact Checksum",
+      "kind": "verify",
+      "tools": [
+        "sha256sum"
+      ]
+    },
+    {
+      "id": "n5",
+      "label": "Export Clean Decoding Recipe",
+      "kind": "report",
+      "tools": [
+        "markdown"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "from": "n3",
+      "to": "n4"
+    },
+    {
+      "from": "n4",
+      "to": "n5"
+    }
+  ]
+}

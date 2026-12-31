@@ -1,0 +1,72 @@
+{
+  "spec_version": "1.0.0",
+  "id": "web3-contract-audit",
+  "title": "Smart Contract Security Audit Workflow",
+  "category": "web3",
+  "summary": "Starter reproducible DAG template for Smart Contract Security Audit Workflow.",
+  "safety_bounds": {
+    "isolated_network_only": true,
+    "max_runtime_seconds": 600
+  },
+  "nodes": [
+    {
+      "id": "n1",
+      "label": "Map External Functions & Access Control",
+      "kind": "recon",
+      "tools": [
+        "slither"
+      ]
+    },
+    {
+      "id": "n2",
+      "label": "Check Reentrancy, Math & Oracle Assumptions",
+      "kind": "static",
+      "tools": [
+        "slither",
+        "forge"
+      ]
+    },
+    {
+      "id": "n3",
+      "label": "Write Local Fork Exploit Unit Test",
+      "kind": "exploit",
+      "tools": [
+        "foundry"
+      ]
+    },
+    {
+      "id": "n4",
+      "label": "Verify Invariant After Patch",
+      "kind": "verify",
+      "tools": [
+        "forge-test"
+      ]
+    },
+    {
+      "id": "n5",
+      "label": "Archive PoC & Audit Report",
+      "kind": "report",
+      "tools": [
+        "markdown"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "from": "n3",
+      "to": "n4"
+    },
+    {
+      "from": "n4",
+      "to": "n5"
+    }
+  ]
+}

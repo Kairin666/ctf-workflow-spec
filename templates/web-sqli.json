@@ -1,0 +1,85 @@
+{
+  "spec_version": "1.0.0",
+  "id": "web-sqli",
+  "title": "Web SQL Injection Triage & Exploitation",
+  "category": "web",
+  "summary": "Starter reproducible DAG template for Web SQL Injection Triage & Exploitation.",
+  "safety_bounds": {
+    "isolated_network_only": true,
+    "max_runtime_seconds": 600
+  },
+  "nodes": [
+    {
+      "id": "n1",
+      "label": "Map HTTP Endpoints & Parameters",
+      "kind": "recon",
+      "tools": [
+        "curl",
+        "ffuf"
+      ]
+    },
+    {
+      "id": "n2",
+      "label": "Identify Query Sink & DBMS Dialect",
+      "kind": "static",
+      "tools": [
+        "semgrep",
+        "rg"
+      ]
+    },
+    {
+      "id": "n3",
+      "label": "Probe Differential / Error Oracle",
+      "kind": "dynamic",
+      "tools": [
+        "python-httpx"
+      ]
+    },
+    {
+      "id": "n4",
+      "label": "Confirm Minimal Read-Only PoC",
+      "kind": "exploit",
+      "tools": [
+        "sqlmap-or-script"
+      ]
+    },
+    {
+      "id": "n5",
+      "label": "Verify Parameterized Fix & Replay",
+      "kind": "verify",
+      "tools": [
+        "pytest"
+      ]
+    },
+    {
+      "id": "n6",
+      "label": "Archive Minimal Writeup & Artifact",
+      "kind": "report",
+      "tools": [
+        "markdown"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "from": "n3",
+      "to": "n4"
+    },
+    {
+      "from": "n4",
+      "to": "n5"
+    },
+    {
+      "from": "n5",
+      "to": "n6"
+    }
+  ]
+}

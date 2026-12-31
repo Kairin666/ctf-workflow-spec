@@ -1,0 +1,87 @@
+{
+  "spec_version": "1.0.0",
+  "id": "rev-elf-static",
+  "title": "ELF Reverse Engineering & Solver Workflow",
+  "category": "reverse",
+  "summary": "Starter reproducible DAG template for ELF Reverse Engineering & Solver Workflow.",
+  "safety_bounds": {
+    "isolated_network_only": true,
+    "max_runtime_seconds": 600
+  },
+  "nodes": [
+    {
+      "id": "n1",
+      "label": "Triage Strings, Sections & Packer Hints",
+      "kind": "recon",
+      "tools": [
+        "file",
+        "readelf",
+        "strings"
+      ]
+    },
+    {
+      "id": "n2",
+      "label": "Decompile Check / Transform Routines",
+      "kind": "static",
+      "tools": [
+        "ghidra",
+        "radare2"
+      ]
+    },
+    {
+      "id": "n3",
+      "label": "Trace Runtime Register & Branch State",
+      "kind": "dynamic",
+      "tools": [
+        "gdb"
+      ]
+    },
+    {
+      "id": "n4",
+      "label": "Synthesize Constraint Solver Script",
+      "kind": "exploit",
+      "tools": [
+        "z3-solver",
+        "python"
+      ]
+    },
+    {
+      "id": "n5",
+      "label": "Verify Recovered Input Against Binary",
+      "kind": "verify",
+      "tools": [
+        "subprocess"
+      ]
+    },
+    {
+      "id": "n6",
+      "label": "Document Transform Specification",
+      "kind": "report",
+      "tools": [
+        "markdown"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "from": "n3",
+      "to": "n4"
+    },
+    {
+      "from": "n4",
+      "to": "n5"
+    },
+    {
+      "from": "n5",
+      "to": "n6"
+    }
+  ]
+}

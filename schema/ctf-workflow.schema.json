@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Kairin666/ctf-workflow-spec/schema/ctf-workflow.schema.json",
+  "title": "CTF Solving Workflow DAG",
+  "type": "object",
+  "required": ["spec_version", "id", "title", "category", "nodes", "edges"],
+  "properties": {
+    "spec_version": { "const": "1.0.0" },
+    "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "title": { "type": "string", "minLength": 3 },
+    "category": { "enum": ["web", "pwn", "reverse", "crypto", "forensics", "misc", "web3", "mobile"] },
+    "summary": { "type": "string" },
+    "safety_bounds": {
+      "type": "object",
+      "properties": {
+        "isolated_network_only": { "type": "boolean" },
+        "max_runtime_seconds": { "type": "integer", "minimum": 10 }
+      }
+    },
+    "nodes": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": ["id", "label", "kind"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9_-]+$" },
+          "label": { "type": "string", "minLength": 1 },
+          "kind": { "enum": ["recon", "static", "dynamic", "exploit", "verify", "report", "artifact"] },
+          "tools": { "type": "array", "items": { "type": "string" } },
+          "outputs": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["from", "to"],
+        "properties": {
+          "from": { "type": "string" },
+          "to": { "type": "string" },
+          "condition": { "type": "string" }
+        }
+      }
+    }
+  }
+}

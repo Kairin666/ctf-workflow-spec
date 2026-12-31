@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ctf-workflow-spec"
+version = "0.1.0"
+description = "Open JSON Schema, DAG validator, Mermaid exporter, and 12 starter workflows for reproducible CTF problem solving."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "Kairin666" }]
+keywords = ["ctf", "dag", "workflow", "json-schema", "agents", "cybersecurity", "mermaid"]
+
+[project.scripts]
+ctf-wf = "ctf_workflow_spec.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

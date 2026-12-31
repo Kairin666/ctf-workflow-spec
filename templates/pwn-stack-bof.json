@@ -1,0 +1,85 @@
+{
+  "spec_version": "1.0.0",
+  "id": "pwn-stack-bof",
+  "title": "Binary Stack Buffer Overflow Workflow",
+  "category": "pwn",
+  "summary": "Starter reproducible DAG template for Binary Stack Buffer Overflow Workflow.",
+  "safety_bounds": {
+    "isolated_network_only": true,
+    "max_runtime_seconds": 600
+  },
+  "nodes": [
+    {
+      "id": "n1",
+      "label": "Check Binary Architecture & Mitigations",
+      "kind": "recon",
+      "tools": [
+        "file",
+        "checksec"
+      ]
+    },
+    {
+      "id": "n2",
+      "label": "Locate Unbounded Stack Copy",
+      "kind": "static",
+      "tools": [
+        "objdump",
+        "ghidra"
+      ]
+    },
+    {
+      "id": "n3",
+      "label": "Measure Exact Return-Address Offset",
+      "kind": "dynamic",
+      "tools": [
+        "gdb"
+      ]
+    },
+    {
+      "id": "n4",
+      "label": "Build Reproducible Local Lab PoC",
+      "kind": "exploit",
+      "tools": [
+        "pwntools"
+      ]
+    },
+    {
+      "id": "n5",
+      "label": "Verify Clean Replay & Stack Canary Fix",
+      "kind": "verify",
+      "tools": [
+        "docker"
+      ]
+    },
+    {
+      "id": "n6",
+      "label": "Save Exploit Notes & Hashes",
+      "kind": "artifact",
+      "tools": [
+        "sha256sum"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "from": "n3",
+      "to": "n4"
+    },
+    {
+      "from": "n4",
+      "to": "n5"
+    },
+    {
+      "from": "n5",
+      "to": "n6"
+    }
+  ]
+}
